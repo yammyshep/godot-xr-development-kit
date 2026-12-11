@@ -368,6 +368,9 @@ func pickup_object(object : GrabObject):
 		# Sent signal to controller we've now picked up this object.
 		_xr_controller.picked_up_object(_picked_up, _is_primary, finger_poses, open_finger_poses)
 
+	# Pass pickup event to pickup behaviours
+	GXDKPickupBehaviour.object_grabbed(self, _picked_up)
+
 	# Send out a signal to let those wanting to know that we picked something up
 	picked_up.emit(self, _picked_up)
 
@@ -426,6 +429,9 @@ func drop_held_object( \
 
 			other._two_hand_delay = two_hand_delay
 			other._picked_up_to_org_target = other._picked_up.global_transform.inverse() * other.get_controller_target()
+
+	# Pass dropped event to pickup behaviours
+	GXDKPickupBehaviour.object_released(self, was_picked_up)
 
 	if was_picked_up.has_method("dropped"):
 		was_picked_up.dropped(self)
